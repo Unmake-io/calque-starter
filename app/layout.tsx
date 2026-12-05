@@ -1,9 +1,10 @@
 import type { Metadata } from 'next';
 import site from '@/site.config.json';
+import { siteUrl } from '@/lib/site-url';
 import { collections, label } from '@/lib/content';
 import './globals.css';
 
-export const metadata: Metadata = { metadataBase: new URL(site.url), title: { default: site.name, template: `%s · ${site.name}` }, description: site.description };
+export const metadata: Metadata = { metadataBase: new URL(siteUrl()), title: { default: site.name, template: `%s · ${site.name}` }, description: site.description };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const cols = collections();
