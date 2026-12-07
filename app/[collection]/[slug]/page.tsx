@@ -6,7 +6,7 @@ export function generateStaticParams() { return collections().flatMap((collectio
 export async function generateMetadata({ params }: { params: Promise<{ collection: string; slug: string }> }) {
   const { collection, slug } = await params; const x = item(collection, slug);
   if (!x) return {};
-  return { title: titleOf(x), description: summaryOf(x) || undefined, openGraph: imageOf(x) ? { images: [imageOf(x)] } : undefined };
+  return { title: titleOf(x), description: summaryOf(x) || undefined, alternates: { canonical: `/${collection}/${slug}` }, openGraph: imageOf(x) ? { images: [imageOf(x)] } : undefined };
 }
 
 export default async function Page({ params }: { params: Promise<{ collection: string; slug: string }> }) {

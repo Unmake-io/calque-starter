@@ -6,7 +6,8 @@ the design and the pages with Calque.
 
 - `content/<collection>/<item>.md`: the content.
 - `public/`: pictures and files.
-- `site.config.json`: the site's name, description and address.
+- `site.config.json`: the site's name (header, footer, share image), description and address.
+- `app/page.tsx`: the home page, with its title and words written in place.
 - `app/`: the pages. The home page lists the collections, `/<collection>` lists its items, `/<collection>/<slug>` shows one.
 
 Run it: `npm install`, then `npm run dev`.

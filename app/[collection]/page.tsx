@@ -3,7 +3,7 @@ import { collections, items, label, titleOf, imageOf, summaryOf, dateOf } from '
 
 export const dynamicParams = false;
 export function generateStaticParams() { return collections().map((collection) => ({ collection })); }
-export async function generateMetadata({ params }: { params: Promise<{ collection: string }> }) { return { title: label((await params).collection) }; }
+export async function generateMetadata({ params }: { params: Promise<{ collection: string }> }) { const { collection } = await params; return { title: label(collection), alternates: { canonical: `/${collection}` } }; }
 
 export default async function List({ params }: { params: Promise<{ collection: string }> }) {
   const { collection } = await params;
